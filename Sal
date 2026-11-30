@@ -1,6 +1,6 @@
-local function SalemsChannels()
+local function ElysiumChannels()
 	local env=type(getgenv)=="function"and getgenv()or _G
-	local bridge=env.SalemsDataBridge or _G.SALEMSDataBridge
+	local bridge=env.ElysiumDataBridge or _G.ElysiumDataBridge
 	if not bridge or bridge.game~=game or bridge.workspace~=workspace then return nil end
 	local view=bridge.channels
 	if not view then view={};bridge.channels=view end
@@ -19,18 +19,18 @@ local function SalemsChannels()
 	for name in pairs(view)do
 		if type(bridge.plots[name])~="table"then view[name]=nil end
 	end
-	_G.SalemsSyncDiag="loader live channels"
+	_G.ElysiumSyncDiag="loader live channels"
 	return view
 end
-local function SalemsService(name)
+local function ElysiumService(name)
 	local env=type(getgenv)=="function"and getgenv()or _G
-	local runtime=env.salemsRuntime or _G.SalemsRuntime
+	local runtime=env.ElysiumRuntime or _G.ElysiumRuntime
 	if runtime and runtime.game==game and runtime.workspace==workspace then
 		return runtime.Service(name)
 	end
 	return game:FindFirstChildOfClass(name)or game:GetService(name)
 end
-if _G.SalemsExtrasInstanceLoaded and _G.SalemsExtrasLoadedGame==game and _G.SalemsExtrasLoadedWorkspace==workspace then
+if _G.ElysiumExtrasInstanceLoaded and _G.ElysiumExtrasLoadedGame==game and _G.ElysiumExtrasLoadedWorkspace==workspace then
 	return
 end
 _G.ElysiumExtrasLoadedGame,_G.ElysiumExtrasLoadedWorkspace=game,workspace
